@@ -1,0 +1,59 @@
+# Desenha a cobrinha e o cartão de números do perfil e guarda as imagens no ramo "output".
+name: Imagens do perfil
+
+on:
+  schedule: # duas vezes por dia
+    - cron: "23 3,15 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: perfil
+
+jobs:
+  imagens:
+    name: Gerar as imagens
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+
+      - name: Baixar as imagens de antes
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          ref: output
+          path: dist
+
+      - name: Desenhar a cobrinha
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/cobrinha-escura.svg?palette=github-dark&color_snake=#a855f7
+            dist/cobrinha-clara.svg?palette=github-light&color_snake=#7e22ce
+
+      - name: Desenhar os números
+        run: node numeros.mjs dist/numeros.svg
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Publicar as imagens
+        working-directory: dist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || { git commit -qm "Imagens do perfil"; git push -q origin HEAD:output; }
+
+      # O GitHub desliga tarefas agendadas depois de 60 dias sem mudanças. Isto recomeça a contagem.
+      - name: Continuar ligado
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/perfil.yml/enable"
