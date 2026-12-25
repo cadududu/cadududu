@@ -7,7 +7,10 @@
 
 <p align="center">
   <img height="150" alt="Meus números no GitHub" src="https://raw.githubusercontent.com/cadududu/cadududu/output/numeros.svg">
-  <img height="150" alt="Giyuu Tomioka" src="https://c.tenor.com/w8VLaOhZcAUAAAAC/giyuu-tomioka-demon-slayer.gif">
+</p>
+
+<p align="center">
+  <img width="400" alt="Giyuu Tomioka" src="https://c.tenor.com/w8VLaOhZcAUAAAAC/giyuu-tomioka-demon-slayer.gif">
 </p>
 
 <p align="center">
