@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="12 contribuições no ano, 7 commits no ano, 4 repositórios, 0 estrelas">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="13 contribuições no ano, 8 commits no ano, 2 repositórios, 0 estrelas">
 <style>
 .f{fill:#161b22;stroke:#30363d}.v{fill:#f0f6fc;font:600 24px "Segoe UI",Ubuntu,sans-serif}.n{fill:#9198a1;font:400 13px "Segoe UI",Ubuntu,sans-serif}
 @media (prefers-color-scheme:light){.f{fill:#f6f8fa;stroke:#d1d9e0}.v{fill:#1f2328}.n{fill:#59636e}}
 </style>
 <rect class="f" x=".5" y=".5" width="399" height="149" rx="14"/>
-<text x="28" y="48" class="v">12</text><text x="28" y="68" class="n">contribuições no ano</text>
-<text x="218" y="48" class="v">7</text><text x="218" y="68" class="n">commits no ano</text>
-<text x="28" y="112" class="v">4</text><text x="28" y="132" class="n">repositórios</text>
+<text x="28" y="48" class="v">13</text><text x="28" y="68" class="n">contribuições no ano</text>
+<text x="218" y="48" class="v">8</text><text x="218" y="68" class="n">commits no ano</text>
+<text x="28" y="112" class="v">2</text><text x="28" y="132" class="n">repositórios</text>
 <text x="218" y="112" class="v">0</text><text x="218" y="132" class="n">estrelas</text>
 </svg>
